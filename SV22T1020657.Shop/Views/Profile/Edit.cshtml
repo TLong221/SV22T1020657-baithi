@@ -1,0 +1,26 @@
+﻿@model SV22T1020657.Models.Entities.User
+
+<div class="container mt-4">
+    <h3>Cập nhật thông tin</h3>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+
+    <form method="post">
+        <input type="hidden" name="UserId" value="@Model.UserId" />
+
+        <div class="mb-3">
+            <label>Họ tên</label>
+            <input name="FullName" value="@Model.FullName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input name="Email" value="@Model.Email" class="form-control" />
+        </div>
+
+        <button class="btn btn-success">Lưu</button>
+    </form>
+</div>

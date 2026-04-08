@@ -1,0 +1,50 @@
+﻿@using Microsoft.AspNetCore.Http
+@model SV22T1020657.Models.Entities.User
+
+@{
+    var userName = Context.Session.GetString("UserName");
+}
+<div class="container mt-5">
+
+    <div class="card shadow-sm p-4">
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                     class="rounded-circle mb-3"
+                     style="width:120px; height:120px; object-fit:cover;" />
+
+                <h5 class="mt-2">
+                    @(Model?.FullName ?? "Chưa có tên")
+                </h5>
+            </div>
+            <div class="col-md-9">
+                <h4 class="mb-4">Thông tin cá nhân</h4>
+
+                <p>
+                    <b>Họ tên:</b>
+                    @(Model?.FullName ?? "Không có dữ liệu")
+                </p>
+
+                <p>
+                    <b>Email:</b>
+                    @(Model?.Email ?? "Không có dữ liệu")
+                </p>
+
+                <div class="mt-4">
+                    <a href="/Profile/Edit" class="btn btn-primary me-2">
+                         Chỉnh sửa
+                    </a>
+
+                    <a href="/Profile/ChangePassword" class="btn btn-warning">
+                         Đổi mật khẩu
+                    </a>
+                    <a href="/Account/Logout" class="btn btn-danger ms-2">
+                     Đăng xuất
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

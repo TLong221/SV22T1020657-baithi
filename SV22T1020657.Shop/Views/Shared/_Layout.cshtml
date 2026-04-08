@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LNTL.Shop</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        .navbar {
+            background: linear-gradient(135deg, #0d6efd, #4dabf7) !important;
+        }
+
+        .navbar .nav-link,
+        .navbar .navbar-brand {
+            color: white !important;
+        }
+
+        .navbar i {
+            color: white;
+        }
+
+        .navbar a:hover {
+            opacity: 0.85;
+        }
+
+        .search-box {
+            border-radius: 20px;
+        }
+
+        #cart-badge {
+            background-color: red !important;
+        }
+        
+        .user-avatar {
+            width: 28px; 
+            height: 28px; 
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .cart-quantity-input {
+            width: 50px;
+            text-align: center;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <nav class="navbar navbar-expand-sm shadow-sm mb-3">
+        <div class="container-fluid">
+         
+            <a class="navbar-brand fw-bold"
+               asp-controller="Home"
+               asp-action="Index">
+                LNTL.Shop
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link small"
+                           asp-controller="Product"
+                           asp-action="Index">
+                            Sản phẩm
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+
+                    <a href="@Url.Action("History", "Order")"
+                       class="position-relative me-3 text-decoration-none"
+                       title="Lịch sử mua hàng">
+                        <i class="bi bi-clock-history fs-5"></i>
+                    </a>
+
+                    <a href="@Url.Action("MyOrders", "Order")"
+                       class="me-3 text-decoration-none"
+                       title="Đơn hàng của tôi">
+                        <i class="bi bi-box-seam fs-5"></i>
+                    </a>
+
+                    <a href="@Url.Action("Index", "Cart")"
+                       class="position-relative me-3 text-decoration-none">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span id="cart-badge"
+                              class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                              style="font-size: 0.65rem;">
+                            0
+                        </span>
+                    </a>
+
+                    @using Microsoft.AspNetCore.Http
+                    @{
+                        var userName = Context.Session.GetString("UserName");
+                    }
+
+                    @if (!string.IsNullOrEmpty(userName))
+                    {
+                        <div class="d-flex align-items-center border-start ps-3">
+                            <a href="/Profile/Index"
+                               class="d-flex align-items-center text-decoration-none text-white me-3">
+                                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="user-avatar" />
+                                <span class="ms-2 fw-bold">@userName</span>
+                            </a>
+                            <a href="/Account/Logout"
+                               class="btn btn-light btn-sm text-danger fw-bold py-0 px-2">
+                                Thoát
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login"
+                           class="btn btn-light btn-sm px-3 text-primary fw-bold">
+                            Đăng nhập
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top text-muted text-center py-3 mt-4">
+    <div class="container">
+        &copy; 2026 - <span class="fw-bold">LNTL.Shop</span> - Mua sắm trực tuyến
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+$(document).ready(function () {
+
+    function updateCartBadge() {
+        $.get('/Cart/GetCartCount', function (count) {
+            $('#cart-badge').text(count);
+        }).fail(function() {
+            $('#cart-badge').text(0);
+        });
+    }
+    updateCartBadge();
+
+    $(document).on('click', '.btn-add-to-cart', function (e) {
+        e.preventDefault();
+        var pid = $(this).data('productid');
+        var qty = $('#quantity-input').length > 0 ? $('#quantity-input').val() : 1;
+
+        if (!pid) { console.error("Lỗi: Nút bấm thiếu data-productid!"); return; }
+
+        $.ajax({
+            url: '/Cart/AddToCart',
+            type: 'POST',
+            data: { productId: pid, quantity: qty },
+            success: function (response) {
+                if (response.success) {
+                    $('#cart-badge').text(response.count);
+                    alert("Đã thêm vào giỏ hàng thành công!");
+                } else {
+                    alert(response.message || "Không thể thêm vào giỏ.");
+                }
+            },
+            error: function () {
+                alert("Vui lòng đăng nhập để thực hiện chức năng này!");
+                window.location.href = "/Account/Login";
+            }
+        });
+    });
+
+    // --- MỚI: Tăng giảm số lượng sản phẩm giỏ hàng không giật ---
+    function updateCartItem(productId, quantity) {
+        $.ajax({
+            url: '/Cart/UpdateQuantity',
+            type: 'POST',
+            data: { productId: productId, quantity: quantity },
+            success: function(response) {
+                if (response.success) {
+                    $('#qty-' + productId).text(response.newQty);
+                    $('#total-' + productId).text(response.totalPrice);
+                    $('#cart-total').text(response.cartTotal);
+                    $('#cart-badge').text(response.cartCount);
+                } else {
+                    alert(response.message || "Cập nhật thất bại!");
+                }
+            },
+            error: function() {
+                alert("Có lỗi xảy ra! Vui lòng thử lại.");
+            }
+        });
+    }
+
+    $(document).on('click', '.btn-increase, .btn-decrease', function(e) {
+        e.preventDefault();
+        var row = $(this).closest('.cart-item-row');
+        var productId = row.data('productid');
+        var qtyInput = row.find('.cart-quantity-input');
+        var currentQty = parseInt(qtyInput.val());
+
+        if ($(this).hasClass('btn-increase')) currentQty++;
+        else if ($(this).hasClass('btn-decrease') && currentQty > 1) currentQty--;
+
+        qtyInput.val(currentQty);
+        updateCartItem(productId, currentQty);
+    });
+
+    // --- XÓA TOÀN BỘ GIỎ HÀNG ---
+    $('#btn-clear-cart').click(function (e) {
+        e.preventDefault();
+        if (!confirm("Bạn có chắc muốn xóa toàn bộ giỏ hàng?")) return;
+
+        $.ajax({
+            url: '/Cart/ClearCart',
+            type: 'POST',
+            success: function(res) {
+                if (res.success) {
+                    $('#cart-badge').text(0);
+                    location.reload(); 
+                }
+            },
+            error: function() {
+                alert("Có lỗi xảy ra. Vui lòng thử lại!");
+            }
+        });
+    });
+
+});
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

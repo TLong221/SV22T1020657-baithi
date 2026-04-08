@@ -1,0 +1,135 @@
+﻿@{
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">Thêm mới Nhà cung cấp</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/supplier">Nhà cung cấp</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Thêm mới</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+
+                    <div class="card card-primary card-outline mb-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Thông tin Nhà cung cấp</h3>
+                        </div>
+
+                        <form action="/supplier/store" method="POST">
+                            <div class="card-body">
+
+                                <h5 class="text-primary mb-3 border-bottom pb-2">
+                                    <i class="bi bi-building"></i> Thông tin Doanh nghiệp
+                                </h5>
+                                <div class="row g-3 mb-4">
+
+                                    <div class="col-md-6">
+                                        <label for="supplierName" class="form-label">Tên Nhà cung cấp <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="supplierName" name="SupplierName" placeholder="Nhập tên công ty/đơn vị..." required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="taxCode" class="form-label">Mã số thuế (MST)</label>
+                                        <input type="text" class="form-control" id="taxCode" name="TaxCode" placeholder="VD: 0101234567">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="category" class="form-label">Nhóm hàng cung cấp</label>
+                                        <select class="form-select" id="category" name="CategoryId">
+                                            <option value="">-- Chọn nhóm hàng --</option>
+                                            <option value="1">Điện tử - Điện lạnh</option>
+                                            <option value="2">Văn phòng phẩm</option>
+                                            <option value="3">Nguyên vật liệu sản xuất</option>
+                                            <option value="4">Dịch vụ vận chuyển</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="website" class="form-label">Website</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-globe"></i></span>
+                                            <input type="url" class="form-control" id="website" name="Website" placeholder="https://example.com">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-primary mb-3 border-bottom pb-2">
+                                    <i class="bi bi-person-vcard"></i> Thông tin Liên hệ
+                                </h5>
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label for="contactPerson" class="form-label">Người liên hệ <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="contactPerson" name="ContactPerson" placeholder="Họ tên người phụ trách" required>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="position" class="form-label">Chức vụ</label>
+                                        <input type="text" class="form-control" id="position" name="ContactPosition" placeholder="VD: Trưởng phòng kinh doanh">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Điện thoại <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                            <input type="tel" class="form-control" id="phone" name="Phone" placeholder="Số điện thoại bàn hoặc di động" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                            <input type="email" class="form-control" id="email" name="Email" placeholder="email@company.com">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="address" class="form-label">Địa chỉ trụ sở</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                            <input type="text" class="form-control" id="address" name="Address" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành...">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="status" class="form-label">Trạng thái hợp tác</label>
+                                        <select class="form-select" id="status" name="Status">
+                                            <option value="1" selected>Đang hoạt động</option>
+                                            <option value="0">Tạm ngừng</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="note" class="form-label">Ghi chú</label>
+                                        <textarea class="form-control" id="note" name="Note" rows="3" placeholder="Ghi chú thêm về điều khoản thanh toán, giao hàng..."></textarea>
+                                    </div>
+
+                                </div>
+                            </div> <div class="card-footer text-end">
+                                <a href="/supplier" class="btn btn-secondary me-2">
+                                    <i class="bi bi-arrow-return-left"></i> Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Lưu dữ liệu
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,214 @@
+﻿@{
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">Thêm Thuộc tính Mới</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/product">Sản phẩm</a></li>
+                        <li class="breadcrumb-item"><a href="/product/detail/1">Chi tiết</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Thêm thuộc tính</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <div class="card product-mini-card shadow-sm mb-4">
+                <div class="card-body py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <img src="https://via.placeholder.com/60" alt="Product" class="rounded border bg-white p-1">
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-0 fw-bold">Áo Thun Cotton Basic 2024</h5>
+                            <div class="text-muted small">
+                                <span>SKU Gốc: <code class="text-dark">TSHIRT-BASIC</code></span>
+                                <span class="mx-2">|</span>
+                                <span class="badge bg-success">Đang kinh doanh</span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <a href="/product/edit/1" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-pencil"></i> Sửa thông tin gốc
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form action="/product/attribute/store" method="POST">
+                <input type="hidden" name="product_id" value="1">
+
+                <div class="row">
+
+                    <div class="col-lg-4">
+                        <div class="card card-primary card-outline mb-4">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="bi bi-sliders me-1"></i> Loại Thuộc tính</h3>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Tên thuộc tính <span class="text-danger">*</span></label>
+                                    <select class="form-select form-select-lg mb-2" id="attributeSelect" name="AttributeName">
+                                        <option value="" selected disabled>-- Chọn loại (VD: Màu, Size) --</option>
+                                        <option value="Color">Màu sắc (Color)</option>
+                                        <option value="Size">Kích thước (Size)</option>
+                                        <option value="Material">Chất liệu</option>
+                                        <option value="Custom">Khác (Tự nhập)</option>
+                                    </select>
+                                    <div class="form-text text-muted">
+                                        Chọn nhóm thuộc tính để hệ thống gợi ý giá trị.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Kiểu hiển thị (Frontend)</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="DisplayStyle" id="styleText" checked>
+                                            <label class="form-check-label" for="styleText">
+                                                <i class="bi bi-fonts"></i> Chữ (Text)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="DisplayStyle" id="styleColor">
+                                            <label class="form-check-label" for="styleColor">
+                                                <i class="bi bi-palette"></i> Màu (Color Hex)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="DisplayStyle" id="styleImage">
+                                            <label class="form-check-label" for="styleImage">
+                                                <i class="bi bi-image"></i> Ảnh nhỏ
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="alert alert-info border-0 bg-info bg-opacity-10 small">
+                                    <i class="bi bi-info-circle-fill me-1"></i>
+                                    Sau khi lưu, hệ thống sẽ tự động tạo các biến thể (SKU con) dựa trên sự kết hợp của thuộc tính này.
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">Danh sách Giá trị</h3>
+                                <button type="button" class="btn btn-primary btn-sm" id="addValueBtn">
+                                    <i class="bi bi-plus-lg"></i> Thêm giá trị
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered mb-0 align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 40%;">Tên giá trị (Hiển thị)</th>
+                                                <th style="width: 30%;">Mã màu / Metadata</th>
+                                                <th style="width: 20%;">Ảnh (Nếu có)</th>
+                                                <th style="width: 10%;" class="text-center">Xóa</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="attributeValuesContainer">
+
+                                            <tr class="attribute-value-row">
+                                                <td>
+                                                    <input type="text" class="form-control" name="Values[0][Name]" placeholder="VD: Đỏ, XL, Cotton..." value="Đỏ tươi" required>
+                                                </td>
+                                                <td>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text p-1"><input type="color" class="form-control form-control-color border-0 p-0" value="#ff0000" title="Choose color"></span>
+                                                        <input type="text" class="form-control" name="Values[0][Meta]" value="#FF0000" placeholder="#HEX">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="file" class="form-control form-control-sm" name="Values[0][Image]">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-outline-danger btn-sm border-0" disabled title="Ít nhất 1 giá trị">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="attribute-value-row">
+                                                <td>
+                                                    <input type="text" class="form-control" name="Values[1][Name]" placeholder="VD: Đỏ, XL, Cotton..." value="Xanh Navy" required>
+                                                </td>
+                                                <td>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text p-1"><input type="color" class="form-control form-control-color border-0 p-0" value="#000080" title="Choose color"></span>
+                                                        <input type="text" class="form-control" name="Values[1][Meta]" value="#000080" placeholder="#HEX">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <input type="file" class="form-control form-control-sm" name="Values[1][Image]">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-outline-danger btn-sm border-0 remove-row">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div id="emptyState" class="text-center p-5 d-none">
+                                    <div class="text-muted display-4 mb-3"><i class="bi bi-plus-circle-dotted"></i></div>
+                                    <p class="text-muted">Chưa có giá trị nào. Hãy thêm giá trị cho thuộc tính này.</p>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-light">
+                                <div class="d-flex justify-content-between">
+                                    <a href="/product/detail/1" class="btn btn-outline-secondary">
+                                        <i class="bi bi-arrow-left"></i> Hủy bỏ
+                                    </a>
+                                    <button type="submit" class="btn btn-success px-4">
+                                        <i class="bi bi-check-lg"></i> Lưu & Tạo Biến thể
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-outline card-secondary">
+                            <div class="card-header border-0">
+                                <h3 class="card-title text-muted small fw-bold text-uppercase">
+                                    <i class="bi bi-eye"></i> Xem trước biến thể
+                                </h3>
+                            </div>
+                            <div class="card-body py-2">
+                                <p class="small text-muted mb-2">Hệ thống sẽ tạo ra các biến thể sau:</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-light text-dark border">
+                                        <span class="text-secondary">Áo Thun</span> - Đỏ tươi
+                                    </span>
+                                    <span class="badge bg-light text-dark border">
+                                        <span class="text-secondary">Áo Thun</span> - Xanh Navy
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,59 @@
+
+.shopee-header {
+    background: linear-gradient(135deg, #0d6efd, #4dabf7);
+    padding: 10px 0;
+}
+
+.search-box {
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.shopee-banner img {
+    border-radius: 12px;
+}
+
+.product-card {
+    border: none;
+    border-radius: 12px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+
+    .product-card img {
+        transition: 0.3s;
+    }
+
+    .product-card:hover img {
+        transform: scale(1.05);
+    }
+
+
+.price {
+    color: #ee4d2d;
+    font-weight: bold;
+}
+
+
+.btn-cart {
+    background-color: #0d6efd;
+    color: white;
+}
+
+    .btn-cart:hover {
+        background-color: #0b5ed7;
+    }
+.list-group-item img {
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.1));
+    transition: transform 0.2s;
+}
+
+.list-group-item:hover img {
+    transform: scale(1.2);
+}

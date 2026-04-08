@@ -1,0 +1,70 @@
+﻿@model SV22T1020657.Models.Entities.User
+@{
+    ViewBag.Title = "Đăng ký";
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng ký - LNTL Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; height: 100vh; display: flex; align-items: center; }
+        .card { border-radius: 15px; border: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary">LNTL SHOP</h2>
+                </div>
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h5 class="text-center mb-4">Đăng ký thành viên</h5>
+                        
+                        <form asp-action="Register" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Họ và tên</label>
+                                <input asp-for="FullName" class="form-control" placeholder="Nhập họ tên" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="example@gmail.com" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mật khẩu</label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Xác nhận mật khẩu</label>
+                                <input name="confirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu" required />
+                            </div>
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+                            }
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Đăng ký ngay</button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p class="small text-muted">Đã có tài khoản? <a href="/Account/Login" class="text-decoration-none">Đăng nhập</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

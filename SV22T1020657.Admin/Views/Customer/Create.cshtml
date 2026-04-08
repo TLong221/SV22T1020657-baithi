@@ -1,0 +1,82 @@
+﻿  @{
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="card card-primary card-outline mb-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Thông tin khách hàng</h3>
+                        </div>
+
+                        <form action="/customer/store" method="POST">
+                            <div class="card-body">
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label for="customerName" class="form-label">Tên khách hàng <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="customerName" name="CustomerName" placeholder="Nhập họ và tên" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="transactionName" class="form-label">Tên giao dịch</label>
+                                        <input type="text" class="form-control" id="transactionName" name="TransactionName" placeholder="VD: Công ty ABC...">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Điện thoại <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                            <input type="tel" class="form-control" id="phone" name="Phone" placeholder="Nhập số điện thoại" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                            <input type="email" class="form-control" id="email" name="Email" placeholder="example@domain.com">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="address" class="form-label">Địa chỉ</label>
+                                        <input type="text" class="form-control" id="address" name="Address" placeholder="Số nhà, tên đường, phường/xã...">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="province" class="form-label">Tỉnh thành</label>
+                                        <select class="form-select" id="province" name="Province">
+                                            <option value="" selected>-- Chọn Tỉnh/Thành --</option>
+                                            <option value="HN">Hà Nội</option>
+                                            <option value="HCM">TP. Hồ Chí Minh</option>
+                                            <option value="DN">Đà Nẵng</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="status" class="form-label">Trạng thái</label>
+                                        <select class="form-select" id="status" name="Status">
+                                            <option value="1" selected>Hoạt động</option>
+                                            <option value="0">Bị khóa</option>
+                                        </select>
+                                        <div class="form-text">Khách hàng bị khóa sẽ không thể thực hiện giao dịch.</div>
+                                    </div>
+
+                                </div>
+                            </div> <div class="card-footer text-end">
+                                <a href="/customer" class="btn btn-secondary me-2">
+                                    <i class="bi bi-arrow-return-left"></i> Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Lưu dữ liệu
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  }
+
+    
+
+  

@@ -1,0 +1,103 @@
+﻿@model SV22T1020657.Models.Sales.Order
+@{
+    ViewData["Title"] = "Theo dõi đơn hàng";
+    int currentStatus = (int)Model.Status;
+}
+
+<style>
+    .step-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 20px;
+    }
+    .step-item {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+    .step-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        color: #ccc;
+        font-size: 1.2rem;
+        z-index: 2;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    .step-item.active .step-icon {
+        background: #0d6efd;
+        color: #fff;
+        box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+    }
+    .step-line {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        width: 100%;
+        height: 3px;
+        background: #f0f0f0;
+        z-index: 1;
+    }
+    .step-item:last-child .step-line { display: none; }
+    .step-line.filled { background: #0d6efd; }
+    .step-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #999;
+    }
+    .step-item.active .step-label { color: #0d6efd; }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0 py-4 px-3">
+        <h5 class="mb-4 ps-3">Theo dõi đơn hàng #@Model.OrderID</h5>
+        
+        <div class="step-container">
+            <!-- Bước 1: Mới -->
+            <div class="step-item @(currentStatus >= 1 ? "active" : "")">
+                <div class="step-line @(currentStatus >= 2 ? "filled" : "")"></div>
+                <div class="step-icon">
+                    <i class="bi bi-cart-plus"></i>
+                </div>
+                <div class="step-label">Đơn hàng mới</div>
+            </div>
+
+            <!-- Bước 2: Xác nhận -->
+            <div class="step-item @(currentStatus >= 2 ? "active" : "")">
+                <div class="step-line @(currentStatus >= 3 ? "filled" : "")"></div>
+                <div class="step-icon">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+                <div class="step-label">Đã xác nhận</div>
+            </div>
+
+            <!-- Bước 3: Đang giao -->
+            <div class="step-item @(currentStatus >= 3 ? "active" : "")">
+                <div class="step-line @(currentStatus >= 4 ? "filled" : "")"></div>
+                <div class="step-icon">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <div class="step-label">Đang vận chuyển</div>
+            </div>
+
+            <!-- Bước 4: Thành công -->
+            <div class="step-item @(currentStatus >= 4 ? "active" : "")">
+                <div class="step-icon">
+                    <i class="bi bi-house-check"></i>
+                </div>
+                <div class="step-label">Giao thành công</div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 border-top pt-3">
+            <a href="/" class="btn btn-outline-secondary btn-sm">Quay về trang chủ</a>
+        </div>
+    </div>
+</div>

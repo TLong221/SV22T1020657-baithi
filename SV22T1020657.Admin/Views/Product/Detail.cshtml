@@ -1,0 +1,204 @@
+﻿@{
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">Chi tiết Sản phẩm</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/product">Sản phẩm</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Chi tiết</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <div class="mb-3 d-flex justify-content-between align-items-center">
+                <a href="/product" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                </a>
+                <div>
+                    <a href="https://website.com/sp/macbook-air-m2" target="_blank" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-box-arrow-up-right"></i> Xem trên web
+                    </a>
+                    <a href="/product/edit/1" class="btn btn-warning">
+                        <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+
+            <div class="card card-solid card-primary card-outline">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-12 col-sm-6">
+                            <div class="col-12 text-center mb-3 bg-light rounded p-3 border">
+                                <img src="https://via.placeholder.com/500x350" class="product-image img-fluid" alt="Product Image" style="max-height: 400px; object-fit: contain;">
+                            </div>
+
+                            <div class="col-12 product-image-thumbs d-flex justify-content-center">
+                                <div class="product-image-thumb active p-1 mx-1 rounded bg-white shadow-sm">
+                                    <img src="https://via.placeholder.com/500x350" alt="Product Image" width="60" height="60" onclick="changeImage(this)">
+                                </div>
+                                <div class="product-image-thumb p-1 mx-1 rounded bg-white shadow-sm">
+                                    <img src="https://via.placeholder.com/500/0000FF/808080" alt="Product Image" width="60" height="60" onclick="changeImage(this)">
+                                </div>
+                                <div class="product-image-thumb p-1 mx-1 rounded bg-white shadow-sm">
+                                    <img src="https://via.placeholder.com/500/FF0000/FFFFFF" alt="Product Image" width="60" height="60" onclick="changeImage(this)">
+                                </div>
+                                <div class="product-image-thumb p-1 mx-1 rounded bg-white shadow-sm">
+                                    <img src="https://via.placeholder.com/500/FFFF00/000000" alt="Product Image" width="60" height="60" onclick="changeImage(this)">
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <div class="info-box bg-light border shadow-sm">
+                                        <span class="info-box-icon bg-success text-white"><i class="bi bi-cart-check"></i></span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">Đã bán</span>
+                                            <span class="info-box-number">1,230</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="info-box bg-light border shadow-sm">
+                                        <span class="info-box-icon bg-info text-white"><i class="bi bi-eye"></i></span>
+                                        <div class="info-box-content">
+                                            <span class="info-box-text">Lượt xem</span>
+                                            <span class="info-box-number">5,400</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+
+                            <h3 class="my-3">MacBook Air M2 2023 13.6 inch</h3>
+                            <div class="mb-3">
+                                <span class="badge bg-success fs-6 me-2">Đang kinh doanh</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">SKU: MB-AIR-M2-SLV</span>
+                            </div>
+
+                            <hr>
+
+                            <div class="bg-light p-3 rounded border mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h4 class="mb-0 text-muted small text-decoration-line-through">26.990.000 ₫</h4>
+                                        <h2 class="mb-0 text-primary fw-bold">
+                                            24.500.000 ₫
+                                            <small class="fs-6 text-danger fw-normal border border-danger rounded px-2">-10%</small>
+                                        </h2>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="text-muted small">Tồn kho hiện tại</div>
+                                        <div class="fs-4 fw-bold text-success">45 <span class="fs-6 text-muted fw-normal">sản phẩm</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <nav>
+                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                    <button class="nav-link active" id="nav-general-tab" data-bs-toggle="tab" data-bs-target="#nav-general" type="button" role="tab">Thông tin chung</button>
+                                    <button class="nav-link" id="nav-desc-tab" data-bs-toggle="tab" data-bs-target="#nav-desc" type="button" role="tab">Mô tả chi tiết</button>
+                                    <button class="nav-link" id="nav-seo-tab" data-bs-toggle="tab" data-bs-target="#nav-seo" type="button" role="tab">Cấu hình SEO</button>
+                                </div>
+                            </nav>
+
+                            <div class="tab-content p-3 border border-top-0 rounded-bottom bg-white" id="nav-tabContent">
+
+                                <div class="tab-pane fade show active" id="nav-general" role="tabpanel">
+                                    <table class="table table-striped table-hover mb-0">
+                                        <tbody>
+                                            <tr>
+                                                <td class="detail-label">Danh mục:</td>
+                                                <td><a href="#" class="text-decoration-none fw-bold">Laptop / Macbook</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="detail-label">Thương hiệu:</td>
+                                                <td>Apple</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="detail-label">Màu sắc:</td>
+                                                <td>
+                                                    <span class="badge bg-secondary">Silver</span>
+                                                    <span class="badge bg-dark">Space Gray</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="detail-label">Kích thước:</td>
+                                                <td>30.41 x 21.5 x 1.13 cm</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="detail-label">Trọng lượng:</td>
+                                                <td>1.24 kg</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="detail-label">Bảo hành:</td>
+                                                <td>12 Tháng - Chính hãng Apple VN</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div class="mt-4 pt-3 border-top text-muted small">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <i class="bi bi-calendar-plus me-1"></i> Ngày tạo: <strong>10/10/2023</strong> bởi Admin
+                                            </div>
+                                            <div class="col-6 text-end">
+                                                <i class="bi bi-clock-history me-1"></i> Cập nhật: <strong>20/12/2023</strong> bởi Manager
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="nav-desc" role="tabpanel">
+                                    <div class="text-muted fst-italic mb-2">Nội dung hiển thị trên website:</div>
+                                    <div class="border p-3 bg-light rounded" style="max-height: 300px; overflow-y: auto;">
+                                        <p><strong>MacBook Air M2</strong> được thiết kế lại hoàn toàn với chip M2 thế hệ mới...</p>
+                                        <p>Màn hình Liquid Retina tuyệt đẹp, camera 1080p, sạc MagSafe...</p>
+                                        <ul>
+                                            <li>Chip M2 mạnh mẽ</li>
+                                            <li>Pin lên đến 18 giờ</li>
+                                            <li>Thiết kế không quạt êm ái</li>
+                                        </ul>
+                                        <p>(...Nội dung bài viết dài...)</p>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="nav-seo" role="tabpanel">
+                                    <div class="mb-3">
+                                        <label class="fw-bold small text-muted">Meta Title</label>
+                                        <div class="form-control bg-light">MacBook Air M2 2023 Chính Hãng | Giá Rẻ, Trả Góp 0%</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="fw-bold small text-muted">Meta Keywords</label>
+                                        <div class="form-control bg-light">macbook air m2, macbook air 2023, apple m2, laptop mỏng nhẹ</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="fw-bold small text-muted">Meta Description</label>
+                                        <div class="form-control bg-light">Mua MacBook Air M2 chính hãng Apple Việt Nam tại ABC Store. Giảm ngay 2 triệu, tặng túi chống sốc. Hỗ trợ trả góp 0%. Giao hàng nhanh 2h.</div>
+                                    </div>
+                                    <div class="alert alert-info py-2 small">
+                                        <i class="bi bi-google me-1"></i> Xem trước kết quả tìm kiếm Google (Snippet Preview)
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}

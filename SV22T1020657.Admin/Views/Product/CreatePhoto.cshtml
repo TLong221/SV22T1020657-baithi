@@ -1,0 +1,96 @@
+﻿@{
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">Tải lên Ảnh mới</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/product/detail/1">Sản phẩm</a></li>
+                        <li class="breadcrumb-item"><a href="/product/photos/list/1">Thư viện</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Upload</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="card mb-3 border-0 shadow-sm bg-primary text-white">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-white p-1 rounded me-3">
+                                    <img src="https://via.placeholder.com/50" width="50" height="50" class="rounded object-fit-cover">
+                                </div>
+                                <div>
+                                    <h5 class="mb-0 fw-bold">iPhone 15 Pro Max 256GB</h5>
+                                    <small class="opacity-75">Đang thêm ảnh vào thư viện sản phẩm này.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="/product/photos/store" method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <input type="hidden" name="product_id" value="1">
+
+                        <div class="card shadow-sm">
+                            <div class="card-header">
+                                <h3 class="card-title">Chọn ảnh từ máy tính</h3>
+                            </div>
+
+                            <div class="card-body">
+
+                                <label for="fileInput" class="upload-area w-100 mb-4" id="dropZone">
+                                    <div class="text-center">
+                                        <i class="bi bi-cloud-arrow-up-fill upload-icon mb-3"></i>
+                                        <h4 class="fw-bold text-secondary">Kéo thả ảnh vào đây</h4>
+                                        <p class="text-muted mb-1">hoặc <span class="text-primary text-decoration-underline fw-bold">Click để chọn file</span></p>
+                                        <span class="badge bg-light text-secondary border mt-2">JPG, PNG, WEBP (Max: 5MB)</span>
+                                    </div>
+                                    <input type="file" id="fileInput" name="Photos[]" multiple accept="image/*" class="d-none">
+                                </label>
+
+                                <div id="previewContainer" class="row g-3">
+                                    <div class="col-12 text-center text-muted fst-italic py-3" id="emptyState">
+                                        Chưa có ảnh nào được chọn.
+                                    </div>
+                                </div>
+
+                                <div class="progress mt-4 d-none" id="progressBarContainer" style="height: 5px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="card-footer bg-white d-flex justify-content-between py-3">
+                                <a href="/product/photos/list/1" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Quay lại Thư viện
+                                </a>
+                                <button type="submit" class="btn btn-primary px-5 fw-bold" id="btnUpload" disabled>
+                                    <i class="bi bi-upload"></i> Tải lên ngay (<span id="countBadge">0</span>)
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-info mt-3 border-0 bg-info bg-opacity-10">
+                        <div class="d-flex">
+                            <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+                            <div class="small">
+                                <strong>Mẹo:</strong> Bạn có thể chọn nhiều ảnh cùng lúc. Sau khi tải lên, hãy vào trang "Quản lý Thư viện" để sắp xếp thứ tự hiển thị.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}

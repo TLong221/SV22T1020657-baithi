@@ -1,0 +1,163 @@
+﻿
+@{
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="mb-0">Thêm Danh mục mới</h3>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/category">Danh mục</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Thêm mới</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <form action="/category/store" method="POST" enctype="multipart/form-data">
+                <div class="row">
+
+                    <div class="col-lg-8">
+                        <div class="card card-primary card-outline mb-4">
+                            <div class="card-header">
+                                <h3 class="card-title">Thông tin chung</h3>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="mb-3">
+                                    <label for="categoryName" class="form-label">Tên danh mục <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-lg" id="categoryName" name="Name" placeholder="Ví dụ: Điện thoại, Laptop..." required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="categorySlug" class="form-label">Đường dẫn tĩnh (Slug)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-muted bg-light">https://website.com/danh-muc/</span>
+                                        <input type="text" class="form-control" id="categorySlug" name="Slug" placeholder="tu-dong-tao-theo-ten">
+                                    </div>
+                                    <div class="form-text small">Để trống để hệ thống tự tạo từ Tên danh mục.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Mô tả danh mục</label>
+                                    <textarea class="form-control" id="description" name="Description" rows="4" placeholder="Nhập mô tả ngắn về danh mục này..."></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="image" class="form-label">Hình ảnh đại diện (Banner/Icon)</label>
+                                    <div class="input-group">
+                                        <input type="file" class="form-control" id="image" name="Image" accept="image/*">
+                                        <label class="input-group-text" for="image">Upload</label>
+                                    </div>
+                                    <div class="mt-2 p-2 border rounded bg-light text-center" style="min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                                        <div class="text-muted">
+                                            <i class="bi bi-image fs-1 d-block mb-2"></i>
+                                            <span>Xem trước hình ảnh</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h3 class="card-title text-secondary">Cấu hình SEO (Tùy chọn)</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-bs-toggle="collapse" data-bs-target="#seoCollapse">
+                                        <i class="bi bi-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse" id="seoCollapse">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Meta Title</label>
+                                        <input type="text" class="form-control" name="MetaTitle">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Meta Keywords</label>
+                                        <input type="text" class="form-control" name="MetaKeywords" placeholder="keyword1, keyword2, keyword3">
+                                    </div>
+                                    <div class="mb-0">
+                                        <label class="form-label">Meta Description</label>
+                                        <textarea class="form-control" name="MetaDescription" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="card card-outline card-success mb-4">
+                            <div class="card-header">
+                                <h3 class="card-title">Tổ chức dữ liệu</h3>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="mb-3">
+                                    <label for="parentId" class="form-label">Danh mục cha</label>
+                                    <select class="form-select" id="parentId" name="ParentId">
+                                        <option value="0" selected>-- Không có (Đây là cấp 1) --</option>
+                                        <option value="1">Điện tử & Công nghệ</option>
+                                        <option value="2">-- Laptop</option>
+                                        <option value="3">-- Smartphone</option>
+                                        <option value="4">Thời trang</option>
+                                        <option value="5">-- Quần áo nam</option>
+                                    </select>
+                                    <div class="form-text text-muted">Chọn cấp cha để tạo danh mục con.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="displayOrder" class="form-label">Thứ tự hiển thị</label>
+                                    <input type="number" class="form-control" id="displayOrder" name="DisplayOrder" value="0" min="0">
+                                    <div class="form-text">Số nhỏ xếp trước, số lớn xếp sau.</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h3 class="card-title">Trạng thái</h3>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="status" name="Status" checked>
+                                    <label class="form-check-label fw-bold" for="status">Hiển thị trên website</label>
+                                </div>
+
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="isFeatured" name="IsFeatured">
+                                    <label class="form-check-label" for="isFeatured">Đánh dấu Nổi bật (Featured)</label>
+                                    <div class="form-text small">Hiển thị tại trang chủ hoặc menu hot.</div>
+                                </div>
+
+                                <hr>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save me-1"></i> Lưu danh mục
+                                    </button>
+                                    <a href="/category" class="btn btn-outline-secondary">
+                                        Quay lại danh sách
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}

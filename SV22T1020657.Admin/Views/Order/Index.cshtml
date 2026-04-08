@@ -1,0 +1,65 @@
+﻿@model OrderSearchInput
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+}
+@section PageToolBar {
+    @* Thường đơn hàng được tạo từ phía khách hàng, nhưng nếu admin tạo thì thêm nút ở đây *@
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form id="frmSearchInput" method="get" action="~/Order/Search"
+              data-target="searchResult" onsubmit="paginationSearch(event, this, 1)">
+
+            <div class="row g-2">
+                <div class="col-md-2">
+                    <label class="form-label">Trạng thái</label>
+                    <select class="form-select" name="Status">
+                        <option value="0">-- Tất cả --</option>
+                        <option value="1">Đơn hàng mới</option>
+                        <option value="2">Đang chờ duyệt</option>
+                        <option value="3">Đang giao hàng</option>
+                        <option value="4">Hoàn tất</option>
+                        <option value="-1">Đã hủy</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Khoảng thời gian</label>
+                    <input type="text" name="TimeRange" value="@Model.TimeRange"
+                           class="form-control daterange-picker" placeholder="Chọn ngày..." />
+                </div>
+
+                <div class="col-md-7">
+                    <label class="form-label">Tìm kiếm (Tên khách hàng, địa chỉ...)</label>
+                    <div class="input-group">
+                        <input type="text" name="SearchValue" value="@Model.SearchValue"
+                               class="form-control" placeholder="Nhập thông tin cần tìm..." autofocus />
+                        <button type="submit" class="btn btn-info">
+                            <i class="bi bi-search"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="searchResult"></div>
+
+<div class="modal fade" id="dialogModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+        </div>
+    </div>
+</div>
+
+<div id="searchResult"></div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Đã sửa lại ID form ở đây cho khớp
+            paginationSearch(null, document.getElementById("frmSearchInput"), @Model.Page);
+        });
+    </script>
+}
